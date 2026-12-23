@@ -1,14 +1,20 @@
 # Finance Coach
-Features
 
-- Sign up, sign in, sign out, and password recovery by email
+**Live app:** [Open Finance Coach](https://finance-coach-seven.vercel.app/dashboard)
+
+A private budgeting app for recording income and expenses, reviewing monthly totals, and getting AI budgeting guidance.
+
+## Features
+
+- Create an account, sign in, and sign out
+- Recover passwords by email when SMTP is configured
 - Record income and expenses with dates and categories
 - Review monthly income, expenses, net balance, and spending by category
 - Search and filter transactions through the API
 - Import transactions from a bounded CSV file
-- Ask Gemini for budgeting guidance based on aggregate dashboard totals
-- English and Hindi interface
-- SQLite storage for local development
+- Get Gemini budgeting guidance based on aggregate dashboard totals
+- Use the English or Hindi interface
+- Use SQLite locally and PostgreSQL for hosted deployments
 
 ## Stack
 
@@ -27,7 +33,6 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
-```
 
 Open <http://127.0.0.1:8001/dashboard>. The local SQLite database is created in the repository directory when the app starts. For a hosted service, set `DATABASE_URL` to a PostgreSQL connection string; hosted SQLite on an ephemeral filesystem is not suitable for retaining customer records.
 
