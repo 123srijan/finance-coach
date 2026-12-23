@@ -14,7 +14,7 @@ Features
 
 - Python 3.11
 - FastAPI and Uvicorn
-- SQLAlchemy and SQLite
+- SQLAlchemy with SQLite for local development and PostgreSQL for hosted deployments
 - Vanilla HTML, CSS, and JavaScript
 - Google Gemini API (optional)
 
@@ -29,13 +29,13 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-Open <http://127.0.0.1:8001/dashboard>. The local SQLite database is created in the repository directory when the app starts.
+Open <http://127.0.0.1:8001/dashboard>. The local SQLite database is created in the repository directory when the app starts. For a hosted service, set `DATABASE_URL` to a PostgreSQL connection string; hosted SQLite on an ephemeral filesystem is not suitable for retaining customer records.
 
 The dashboard and account features work without Gemini or SMTP. Add the relevant values to `.env` to enable AI chat and password recovery. Never commit `.env` or real API credentials.
 
 ## Configuration
 
-See [.env.example](.env.example) for the available settings. For a hosted deployment, set a long random `SESSION_SECRET_KEY`, use HTTPS with `COOKIE_SECURE=true`, configure `APP_PUBLIC_URL`, and provide SMTP settings before enabling password recovery.
+See [.env.example](.env.example) for the available settings. For a hosted deployment, set `DATABASE_URL` to a persistent PostgreSQL database, set a long random `SESSION_SECRET_KEY`, use HTTPS with `COOKIE_SECURE=true`, configure `APP_PUBLIC_URL`, and provide SMTP settings before enabling password recovery. Keep all credentials in the host's secret environment settings.
 
 ## CSV format
 
@@ -57,7 +57,7 @@ This project is an educational budgeting tool. Its summaries and AI responses ar
 app/
   main.py             Authentication, dashboard, and AI endpoints
   models.py           SQLAlchemy data models
-  database.py         SQLite engine and sessions
+  database.py         SQLite/PostgreSQL engine and sessions
   routers/            Transaction, category, and insight endpoints
   security.py         Password hashing and signed sessions
   static/index.html   Responsive dashboard and sign-in interface
@@ -65,4 +65,4 @@ app/
 
 ## CI
 
-GitHub Actions installs project dependencies and checks Python syntax on Python 3.11 and 3.12.
+GitHub Actions installs project dependencies and checks Python syntax on Python 3.11 and 3.12. Render does not currently have a Finance Coach service; create a separate web service from this repository and connect it to its own persistent PostgreSQL database before accepting customer financial records.
