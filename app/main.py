@@ -52,7 +52,7 @@ with engine.begin() as connection:
     if "reset_token_hash" not in user_columns:
         connection.exec_driver_sql("ALTER TABLE users ADD COLUMN reset_token_hash VARCHAR(64)")
     if "reset_expires_at" not in user_columns:
-        connection.exec_driver_sql("ALTER TABLE users ADD COLUMN reset_expires_at DATETIME")
+        connection.exec_driver_sql("ALTER TABLE users ADD COLUMN reset_expires_at TIMESTAMP")
     connection.exec_driver_sql(
         "CREATE UNIQUE INDEX IF NOT EXISTS ix_users_email ON users(email)"
     )
@@ -256,9 +256,14 @@ def ai_chat(request: ChatRequest, current_user: User = Depends(get_current_user)
     # The assistant receives aggregate totals only, never transaction descriptions.
     db: Session = SessionLocal()
     try:
+        month_expression = (
+            func.to_char(Transaction.date, "YYYY-MM")
+            if engine.dialect.name == "postgresql"
+            else func.strftime("%Y-%m", Transaction.date)
+        )
         rows = (
             db.query(
-                func.strftime("%Y-%m", Transaction.date).label("month"),
+                month_expression.label("month"),
                 func.sum(case((Transaction.is_income.is_(True), Transaction.amount), else_=0)).label("income"),
                 func.sum(case((Transaction.is_income.is_(False), Transaction.amount), else_=0)).label("expenses"),
             )
