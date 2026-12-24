@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Category, Transaction, User
 from app.security import get_current_user
+
 router = APIRouter(prefix="/insights", tags=["insights"])
 
 
@@ -13,9 +14,12 @@ def monthly_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    year = func.extract("year", Transaction.date).label("year")
+    month_number = func.extract("month", Transaction.date).label("month_number")
     rows = (
         db.query(
-            func.strftime("%Y-%m", Transaction.date).label("month"),
+            year,
+            month_number,
             func.sum(
                 case(
                     (Transaction.is_income.is_(True), Transaction.amount),
@@ -29,21 +33,23 @@ def monthly_summary(
                 )
             ).label("expenses"),
         )
-        .group_by("month")
-        .order_by("month")
         .filter(Transaction.user_id == current_user.id)
+        .group_by(year, month_number)
+        .order_by(year, month_number)
         .all()
     )
 
     return [
         {
-            "month": month,
+            "month": f"{int(year_value):04d}-{int(month_value):02d}",
             "income": float(income or 0),
             "expenses": float(expenses or 0),
             "net": float((income or 0) - (expenses or 0)),
         }
-        for month, income, expenses in rows
+        for year_value, month_value, income, expenses in rows
     ]
+
+
 @router.get("/categories")
 def category_summary(
     db: Session = Depends(get_db),
@@ -55,6 +61,7 @@ def category_summary(
             func.sum(Transaction.amount).label("total"),
         )
         .join(Transaction, Transaction.category_id == Category.id)
+        .filter(Transaction.is_income.is_(False))
         .filter(Transaction.user_id == current_user.id)
         .group_by(Category.name)
         .order_by(Category.name)
@@ -66,6 +73,7 @@ def category_summary(
         for name, total in rows
     ]
 
+
 @router.get("/unusual")
 def unusual_transactions(
     db: Session = Depends(get_db),
@@ -74,6 +82,7 @@ def unusual_transactions(
     transactions = (
         db.query(Transaction)
         .filter(Transaction.category_id.isnot(None))
+        .filter(Transaction.is_income.is_(False))
         .filter(Transaction.user_id == current_user.id)
         .all()
     )
