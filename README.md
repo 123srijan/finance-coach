@@ -1,73 +1,86 @@
 # Finance Coach
 
-**Live app:** [Open Finance Coach](https://finance-coach-seven.vercel.app/dashboard)
-
-A private budgeting app for recording income and expenses, reviewing monthly totals, and getting AI budgeting guidance.
+Finance Coach is a personal finance web application built with Flask, SQLAlchemy, and responsive HTML/CSS/JavaScript. It helps users track monthly income and expenses, manage category budgets, monitor savings goals, log recurring bill reminders, and export their records to CSV—with full English and Hindi support and five selectable themes.
 
 ## Features
 
-- Create an account, sign in, and sign out
-- Recover passwords by email when SMTP is configured
-- Record income and expenses with dates and categories
-- Review monthly income, expenses, net balance, and spending by category
-- Search and filter transactions through the API
-- Import transactions from a bounded CSV file
-- Get Gemini budgeting guidance based on aggregate dashboard totals
-- Use the English or Hindi interface
-- Use SQLite locally and PostgreSQL for hosted deployments
+- **Authentication:** Email/password registration and login, plus **Continue with Google** (Authlib OAuth 2.0) with automatic account linking to preserve existing financial records and a clear status notice when credentials are not yet configured.
+- **Privacy-First Google Analytics (GA4):** Uses Measurement ID `G-F8DYQ3PRBH` strictly on public pages (`/` and `/privacy`) after explicit user consent, with duplicate page-view prevention and consent withdrawal. Private dashboards and financial records are never tracked.
+- **Dashboard & Reliable Arithmetic:** Monthly income, expenses, net balance (`income - expenses`), and safe zero-income savings rate using Python `decimal.Decimal`.
+- **Transactions:** Add, delete, search, filter, sort, paginate, prevent accidental duplicate submissions, and export to CSV.
+- **Monthly Budgets & Savings Goals:** Independent monthly category budgets with overspending indicators, plus savings goals kept separate from normal expenses.
+- **Recurring Reminders & Insights:** Confirm or dismiss monthly bill reminders without auto-duplication, plus rule-based educational insights derived from real records.
+- **Themes & Languages:** Light, Dark, Bright, Dim, and System themes persisted per user and browser, plus English and Hindi (`en` / `hi`) translations.
 
-## Stack
-
-- Python 3.11
-- FastAPI and Uvicorn
-- SQLAlchemy with SQLite for local development and PostgreSQL for hosted deployments
-- Vanilla HTML, CSS, and JavaScript
-- Google Gemini API (optional)
-
-## Run locally
-
-In PowerShell, open the repository folder and run:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
-
-Open <http://127.0.0.1:8001/dashboard>. The local SQLite database is created in the repository directory when the app starts. For a hosted service, set `DATABASE_URL` to a PostgreSQL connection string; hosted SQLite on an ephemeral filesystem is not suitable for retaining customer records.
-
-The dashboard and account features work without Gemini or SMTP. Add the relevant values to `.env` to enable AI chat and password recovery. Never commit `.env` or real API credentials.
-
-## Configuration
-
-See [.env.example](.env.example) for the available settings. For a hosted deployment, set `DATABASE_URL` to a persistent PostgreSQL database, set a long random `SESSION_SECRET_KEY`, use HTTPS with `COOKIE_SECURE=true`, configure `APP_PUBLIC_URL`, and provide SMTP settings before enabling password recovery. Keep all credentials in the host's secret environment settings.
-
-## CSV format
-
-CSV import expects the columns `date`, `description`, `amount`, and `category_id`. Dates use `YYYY-MM-DD`. Leave `category_id` blank for an uncategorized transaction. An optional `is_income` column accepts `true`, `yes`, or `1` for income. Imports are limited to 5 MB and 5,000 rows.
-
-## Security and privacy
-
-- Account routes require a signed, HTTP-only session cookie.
-- Finance records are filtered by the signed-in account.
-- CSV imports validate rows and category IDs before saving.
-- AI requests use aggregate totals only; individual descriptions are not sent.
-- Run behind HTTPS in production and keep secrets out of source control.
-
-This project is an educational budgeting tool. Its summaries and AI responses are not financial, investment, or tax advice.
-
-## Project layout
+## Folder Structure
 
 ```text
-app/
-  main.py             Authentication, dashboard, and AI endpoints
-  models.py           SQLAlchemy data models
-  database.py         SQLite/PostgreSQL engine and sessions
-  routers/            Transaction, category, and insight endpoints
-  security.py         Password hashing and signed sessions
-  static/index.html   Responsive dashboard and sign-in interface
+finance-coach/
+├── app.py                  # Flask + Vercel WSGI entry point (with ProxyFix)
+├── vercel.json             # Vercel Python deployment config
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable placeholders
+├── README.md
+├── finance_coach/
+│   ├── __init__.py         # App factory, OAuth setup, i18n context
+│   ├── config.py           # Dev, Vercel Prod, and Test configs
+│   ├── extensions.py       # SQLAlchemy & Authlib OAuth
+│   ├── models/             # User, Transaction, Budget, SavingsGoal, RecurringExpense
+│   ├── routes/             # Blueprints (public, auth, dashboard, transactions, budgets, goals, recurring, settings)
+│   ├── services/           # Decimal finance_math, insights, csv_export, i18n
+│   └── translations/       # en.json, hi.json
+├── static/                 # CSS (tokens, 5 themes, app), JS (analytics, theme, charts, transactions), SVG
+├── templates/              # Separate base_public.html (GA4) and base_app.html (no GA4)
+└── tests/                  # Isolated pytest & unittest suite
 ```
 
-## CI
+## Run Locally
 
-GitHub Actions installs project dependencies and checks Python syntax on Python 3.11 and 3.12. Render does not currently have a Finance Coach service; create a separate web service from this repository and connect it to its own persistent PostgreSQL database before accepting customer financial records.
+1. Create and activate a virtual environment:
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate
+   # macOS/Linux: source .venv/bin/activate
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Copy `.env.example` to `.env` and fill in `SECRET_KEY` (and optional Google OAuth keys).
+4. Start the app:
+   ```bash
+   python app.py
+   ```
+   Open `http://127.0.0.1:5000`.
+
+## Running Tests
+
+```bash
+pytest -v
+```
+
+## Vercel Deployment Prerequisites
+
+> **Important:** Vercel serverless functions use an ephemeral filesystem. **Do not rely on local SQLite for production data.** Provision a managed PostgreSQL database (such as Neon, Supabase, or Vercel Postgres) and set `DATABASE_URL` in Vercel.
+
+Set these **Environment Variables** in **Vercel → Project Settings → Environment Variables**:
+- `SECRET_KEY`: Long random string for Flask session signing.
+- `DATABASE_URL`: PostgreSQL connection string (`postgresql://...`).
+- `GOOGLE_CLIENT_ID`: From Google Cloud Console OAuth 2.0 Web Client.
+- `GOOGLE_CLIENT_SECRET`: From Google Cloud Console OAuth 2.0 Web Client.
+
+### Google Sign-In Setup (Manual Step)
+1. Open **Google Cloud Console → APIs & Services → Credentials**.
+2. Create an **OAuth 2.0 Client ID** (Application type: **Web application**).
+3. Add **Authorized redirect URIs**:
+   - `https://finance-coach-seven.vercel.app/auth/google/callback`
+   - `http://127.0.0.1:5000/auth/google/callback`
+4. Paste the Client ID and Client Secret into Vercel Environment Variables and redeploy.
+
+## Verifying Google Analytics (`G-F8DYQ3PRBH`)
+
+1. Open your deployed site in an incognito window.
+2. Click **Decline** on the consent banner and confirm in DevTools → Network that zero requests go to `google-analytics.com`.
+3. Visit `/privacy`, click **Accept Public Analytics**, and check **GA4 → Reports → Realtime** (and **Admin → DebugView**). Confirm exactly one `page_view` per public page load.
+4. Sign in to `/dashboard` and confirm in DevTools → Network that `analytics.js` is not loaded and zero GA4 requests fire on private pages.
+5. In **GA4 Admin → Data Streams → Enhanced measurement**, turn **OFF** *Form interactions* and *Site search* to prevent collecting form details or query parameters.

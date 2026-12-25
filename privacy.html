@@ -1,0 +1,22 @@
+{% extends 'layouts/base_public.html' %}
+{% block title %}Privacy Notice — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<article class="card" style="margin-top: 1.5rem;">
+  <h1>Privacy Notice</h1>
+  <h2>1. What Information Finance Coach Stores</h2>
+  <p>When you create an account, we store your name, email address, authentication identifier (hashed password or Google account ID), and the financial records you choose to enter (transactions, budgets, savings goals, recurring reminders, and appearance preferences).</p>
+
+  <h2>2. Public-Page Analytics (GA4)</h2>
+  <p>We use Google Analytics 4 (Measurement ID: <code>{{ ga4_measurement_id }}</code>) strictly on public pages (<code>/</code> and <code>/privacy</code>) and only after you grant consent. Private dashboards, transaction lists, budgets, and financial records are never tracked.</p>
+
+  <h2>3. Manage or Withdraw Analytics Consent</h2>
+  <p>You can change or withdraw your analytics preference at any time:</p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-primary" onclick="window.FinanceCoachAnalytics.setConsent('granted')">Accept Public Analytics</button>
+    <button type="button" class="btn btn-outline" onclick="window.FinanceCoachAnalytics.setConsent('denied')">Withdraw / Decline Analytics</button>
+  </div>
+
+  <h2>4. Exporting Your Records</h2>
+  <p>Signed-in users can export their transaction history to CSV from the Transactions or Settings page at any time.</p>
+</article>
+{% endblock %}

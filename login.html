@@ -1,0 +1,35 @@
+{% extends 'layouts/base_public.html' %}
+{% block title %}{{ t('nav_login') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<section class="card" style="max-width: 440px; margin: 2rem auto;">
+  <h1>{{ t('nav_login') }}</h1>
+
+  {% if google_auth_enabled %}
+    <a href="{{ url_for('auth.google_login') }}" class="btn btn-google" aria-label="Continue with Google">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.71v2.26h2.92a8.78 8.78 0 0 0 2.68-6.61z"/>
+        <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/>
+        <path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.59.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33z"/>
+        <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </a>
+    <p style="text-align:center; color:var(--muted); margin:1rem 0;">or sign in with email</p>
+  {% else %}
+    <p class="flash warning" role="status">Continue with Google is not configured on this server yet. Use your email and password below.</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('auth.login') }}">
+    <div style="margin-bottom: 0.85rem;">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required value="{{ form_data.get('email', '') }}">
+    </div>
+    <div style="margin-bottom: 1rem;">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;">{{ t('nav_login') }}</button>
+  </form>
+  <p style="margin-top: 1rem;">New here? <a href="{{ url_for('auth.register') }}">{{ t('cta_start') }}</a></p>
+</section>
+{% endblock %}
