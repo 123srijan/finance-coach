@@ -28,6 +28,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 320px}.section-grid{grid-template-columns:1fr}}
 @media(max-width:780px){.layout{grid-template-columns:1fr;padding-top:22px}.chat{position:relative;top:auto;height:620px;min-height:0}}
 @media(max-width:520px){.top-note{display:none}.overview{align-items:start;flex-direction:column}.cards{grid-template-columns:1fr}.card{min-height:auto}.card strong{margin-top:7px}.form-grid{grid-template-columns:1fr}}
+.google-option{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border:1px solid #cbd5cf;border-radius:10px;background:#fff;color:#34443a;font-weight:650;cursor:not-allowed}
+.google-option .google-mark{font-size:20px;font-weight:750;color:#4285f4}
+.google-note{margin:0;text-align:center;font-size:12px;color:#617168}
 </style>
 </head>
 <body>
@@ -43,6 +46,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
       <label class="auth-email-register" id="register-email-wrap" hidden data-i18n-label="recoveryEmail">Recovery email<input id="register-email" type="email" autocomplete="email" maxlength="320" placeholder="you@example.com"></label>
       <label data-i18n-label="password">Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="At least 8 characters" data-i18n-placeholder="passwordHint"></label>
       <button class="primary" id="auth-submit" type="submit" data-i18n="signIn">Sign in</button>
+      <button class="google-option" type="button" disabled aria-describedby="google-option-note"><span class="google-mark" aria-hidden="true">G</span>Continue with Google</button>
+      <p class="google-note" id="google-option-note">Google sign-in is not connected yet.</p>
       <div class="auth-status" id="auth-status" role="status"></div>
       <button class="auth-link" id="forgot-link" type="button" data-i18n="forgotPassword">Forgot password?</button>
     </form>
