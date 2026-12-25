@@ -11,6 +11,7 @@ from urllib.parse import quote
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
+from app.public_pages import router as public_pages_router
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -61,6 +62,7 @@ with engine.begin() as connection:
     )
 
 app = FastAPI(title="Finance Coach API")
+app.include_router(public_pages_router)
 app.include_router(transactions_router)
 app.include_router(insights_router)
 app.include_router(categories_router)
