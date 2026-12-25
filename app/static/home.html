@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Finance Coach | Personal budgeting</title>
+  <style>
+    body{margin:0;background:#f3f7f4;color:#17382c;font:16px/1.6 system-ui,sans-serif}
+    main,header,footer,aside{max-width:920px;margin:auto;padding:24px}
+    header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    main{padding-top:64px;padding-bottom:64px}
+    h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.1;max-width:700px;margin:12px 0}
+    p{max-width:650px}a{color:#176447} .button,button{display:inline-block;background:#176447;color:white;border:0;border-radius:10px;padding:12px 20px;font:inherit;cursor:pointer;text-decoration:none}
+    aside{border-top:1px solid #cbd9cf}button.secondary{background:white;color:#17382c;border:1px solid #b8cbbd}
+    [hidden]{display:none!important}
+  </style>
+  <script src="/public-analytics.js" defer></script>
+</head>
+<body>
+  <header><strong>◈ Finance Coach</strong><a href="/dashboard">Sign in</a></header>
+  <main>
+    <span>Personal budgeting</span>
+    <h1>Understand your monthly money picture.</h1>
+    <p>Track income and expenses, review spending by category, and explore your monthly balance in your private dashboard.</p>
+    <a class="button" href="/dashboard">Open Finance Coach</a>
+  </main>
+  <aside id="analytics-consent" hidden aria-label="Analytics preferences">
+    <p>May we use Google Analytics cookies to measure visits to our public pages? Your finance records are excluded.</p>
+    <button id="analytics-accept" type="button">Allow analytics</button>
+    <button id="analytics-decline" class="secondary" type="button">Decline</button>
+  </aside>
+  <footer><a href="/privacy">Privacy notice and cookie preferences</a></footer>
+</body>
+</html>
