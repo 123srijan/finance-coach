@@ -27,4 +27,4 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Check Python syntax
-        run: python -m compileall -q app
+        run: python -m compileall -q finance_coach app.py
