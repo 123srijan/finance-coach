@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Labeled example Finance Coach dashboard preview">
+  <rect width="720" height="320" rx="16" fill="#f8f7f2" stroke="#dce3de" stroke-width="2"/>
+  <text x="28" y="36" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#047857">EXAMPLE DASHBOARD (ILLUSTRATIVE DATA)</text>
+  <rect x="28" y="54" width="200" height="84" rx="10" fill="#ffffff" stroke="#dce3de"/>
+  <text x="44" y="80" font-family="system-ui, sans-serif" font-size="12" fill="#4b5d56">Monthly Income</text>
+  <text x="44" y="114" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#13201b">₹45,000.00</text>
+  <rect x="256" y="54" width="200" height="84" rx="10" fill="#ffffff" stroke="#dce3de"/>
+  <text x="272" y="80" font-family="system-ui, sans-serif" font-size="12" fill="#4b5d56">Monthly Expenses</text>
+  <text x="272" y="114" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#b91c1c">₹28,500.00</text>
+  <rect x="484" y="54" width="208" height="84" rx="10" fill="#ffffff" stroke="#dce3de"/>
+  <text x="500" y="80" font-family="system-ui, sans-serif" font-size="12" fill="#4b5d56">Net Balance (36.7% saved)</text>
+  <text x="500" y="114" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#047857">₹16,500.00</text>
+  <rect x="28" y="160" width="664" height="132" rx="10" fill="#ffffff" stroke="#dce3de"/>
+  <text x="44" y="188" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#13201b">Category Budgets — Example Month</text>
+  <text x="44" y="218" font-family="system-ui, sans-serif" font-size="12" fill="#4b5d56">Food (₹6,400 / ₹8,000)</text>
+  <rect x="220" y="206" width="440" height="12" rx="6" fill="#dce3de"/>
+  <rect x="220" y="206" width="352" height="12" rx="6" fill="#047857"/>
+  <text x="44" y="254" font-family="system-ui, sans-serif" font-size="12" fill="#4b5d56">Rent &amp; Bills (₹15,000 / ₹15,000)</text>
+  <rect x="220" y="242" width="440" height="12" rx="6" fill="#dce3de"/>
+  <rect x="220" y="242" width="440" height="12" rx="6" fill="#b45309"/>
+</svg>

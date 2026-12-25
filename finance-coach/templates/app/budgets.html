@@ -1,0 +1,26 @@
+{% extends 'layouts/base_app.html' %}
+{% block content %}
+<h1>{{ t('nav_budgets') }} ({{ month_key }})</h1>
+<section class="card">
+  <form method="post" action="{{ url_for('budgets.index', month=month_key) }}" class="form-grid">
+    <div><label for="category">Category</label><input id="category" name="category" required placeholder="e.g. Food"></div>
+    <div><label for="limit_amount">Monthly Limit</label><input id="limit_amount" name="limit_amount" type="number" step="0.01" min="0.01" required></div>
+    <div style="align-self:end;"><button type="submit" class="btn btn-primary" style="width:100%;">Save Budget</button></div>
+  </form>
+</section>
+<section class="grid grid-2">
+  {% for b in budget_statuses %}
+    <div class="card">
+      <h3>{{ b.category }}</h3>
+      <p>Spent: {{ currency_symbol }}{{ "%.2f"|format(b.spent) }} / Limit: {{ currency_symbol }}{{ "%.2f"|format(b.limit_amount) }}</p>
+      <p>Remaining: {{ currency_symbol }}{{ "%.2f"|format(b.remaining) }} ({{ b.percent_used }}%)</p>
+      <div class="progress-track"><div class="progress-fill {% if b.overspent %}danger{% endif %}" style="width: {{ [b.percent_used, 100]|min }}%;"></div></div>
+      <form method="post" action="{{ url_for('budgets.delete', budget_id=b.id) }}">
+        <button type="submit" class="btn btn-outline">Remove</button>
+      </form>
+    </div>
+  {% else %}
+    <p class="card">No budgets created for {{ month_key }} yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

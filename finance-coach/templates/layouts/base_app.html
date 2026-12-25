@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" data-theme-pref="{{ current_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('nav_dashboard') }} — {{ t('app_name') }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <!-- Note: GA4 analytics.js is intentionally NOT loaded on private authenticated pages -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('dashboard.index') }}" class="brand">{{ t('app_name') }}</a>
+      <nav class="nav-links" aria-label="Application navigation">
+        <a href="{{ url_for('dashboard.index') }}">{{ t('nav_dashboard') }}</a>
+        <a href="{{ url_for('transactions.index') }}">{{ t('nav_transactions') }}</a>
+        <a href="{{ url_for('budgets.index') }}">{{ t('nav_budgets') }}</a>
+        <a href="{{ url_for('goals.index') }}">{{ t('nav_goals') }}</a>
+        <a href="{{ url_for('recurring.index') }}">{{ t('nav_recurring') }}</a>
+        <a href="{{ url_for('settings.index') }}">{{ t('nav_settings') }}</a>
+        <form method="post" action="{{ url_for('auth.logout') }}" style="display:inline;">
+          <button type="submit" class="btn btn-outline">{{ t('nav_logout') }}</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 1.5rem;">
+    {% include 'partials/flash_messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script defer src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

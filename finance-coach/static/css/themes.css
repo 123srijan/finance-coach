@@ -1,0 +1,63 @@
+/* Light: ivory, white and emerald */
+:root, [data-theme="light"] {
+  --bg: #f8f7f2;
+  --surface: #ffffff;
+  --nav-bg: #ffffff;
+  --nav-text: #11221b;
+  --text: #13201b;
+  --muted: #4b5d56;
+  --border: #dce3de;
+  --accent: #047857;
+  --accent-contrast: #ffffff;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --positive: #047857;
+}
+
+/* Dark: charcoal, dark cards and soft green */
+[data-theme="dark"] {
+  --bg: #121417;
+  --surface: #1b1f24;
+  --nav-bg: #161a1e;
+  --nav-text: #edf2ef;
+  --text: #edf2ef;
+  --muted: #a3b1aa;
+  --border: #2c333b;
+  --accent: #34d399;
+  --accent-contrast: #06281e;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --positive: #34d399;
+}
+
+/* Bright: crisp white with vivid accents */
+[data-theme="bright"] {
+  --bg: #ffffff;
+  --surface: #f4f7fb;
+  --nav-bg: #ffffff;
+  --nav-text: #0f172a;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #0284c7;
+  --accent-contrast: #ffffff;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --positive: #059669;
+}
+
+/* Dim: dark navigation and slate content surfaces */
+[data-theme="dim"] {
+  --bg: #1e293b;
+  --surface: #273549;
+  --nav-bg: #0f172a;
+  --nav-text: #f1f5f9;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --border: #3b4b63;
+  --accent: #38bdf8;
+  --accent-contrast: #082f49;
+  --danger: #fca5a5;
+  --warning: #fcd34d;
+  --positive: #6ee7b7;
+}

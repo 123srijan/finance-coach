@@ -1,0 +1,23 @@
+{% extends 'layouts/base_public.html' %}
+{% block title %}{{ t('nav_register') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<section class="card" style="max-width: 440px; margin: 2rem auto;">
+  <h1>{{ t('cta_start') }}</h1>
+  <form method="post" action="{{ url_for('auth.register') }}">
+    <div style="margin-bottom: 0.85rem;">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required value="{{ form_data.get('name', '') }}">
+    </div>
+    <div style="margin-bottom: 0.85rem;">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required value="{{ form_data.get('email', '') }}">
+    </div>
+    <div style="margin-bottom: 1rem;">
+      <label for="password">Password (minimum 8 characters)</label>
+      <input id="password" name="password" type="password" minlength="8" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;">{{ t('cta_start') }}</button>
+  </form>
+  <p style="margin-top: 1rem;">Already have an account? <a href="{{ url_for('auth.login') }}">{{ t('nav_login') }}</a></p>
+</section>
+{% endblock %}
